@@ -81,7 +81,7 @@ html, body, #app-mount {
     background: transparent !important;
 }
 
-html, body, [class*="theme-"] {
+html, body, .theme-dark, .theme-light {
     ${decl}
 }
 
@@ -92,6 +92,7 @@ html, body, [class*="theme-"] {
     overflow: hidden;
     pointer-events: none;
     background: #000;
+    contain: strict;
 }
 
 #vc-wallpaper .vc-wp-media {
@@ -102,6 +103,7 @@ html, body, [class*="theme-"] {
     object-fit: cover;
     transform: scale(${blur > 0 ? 1.06 : 1});
     filter: blur(${blur}px);
+    will-change: ${blur > 0 ? "filter" : "auto"};
 }
 
 #vc-wallpaper .vc-wp-dim {
